@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SCST1223 · Interactive Exercises · Chapters 1–4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6F0E2;
+  --bg-warm: #EFE6D2;
+  --paper: #FBF7EC;
+  --ink: #1A1812;
+  --ink-soft: #4A453B;
+  --ink-mute: #847C6C;
+  --line: #D9CFB6;
+  --burgundy: #7B1E32;
+  --burgundy-deep: #5A1322;
+  --navy: #1B3551;
+  --ochre: #C97B2B;
+  --moss: #4A6740;
+  --correct: #3F6B3A;
+  --wrong: #A83232;
+  --shadow: 0 2px 0 var(--line), 0 12px 32px -8px rgba(26,24,18,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body {
+  background-image: 
+    radial-gradient(circle at 20% 10%, rgba(123,30,50,0.04) 0, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(27,53,81,0.04) 0, transparent 40%);
+}
+
+/* ===== HEADER ===== */
+.header {
+  border-bottom: 1px solid var(--line);
+  padding: 28px 48px 24px;
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(251, 247, 236, 0.92);
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  font-weight: 500;
+}
+.brand-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.brand-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--burgundy);
+}
+.brand-sub {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-mute);
+  margin-top: 6px;
+}
+
+.progress-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 200px;
+}
+.progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.progress-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: 'Fraunces', serif;
+}
+.progress-num {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+.progress-total {
+  font-size: 18px;
+  color: var(--ink-mute);
+}
+.progress-bar {
+  width: 200px;
+  height: 6px;
+  background: var(--bg-warm);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--burgundy), var(--ochre));
+  width: 0%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== CHAPTER TABS ===== */
+.tabs {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 48px 0;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  padding: 14px 22px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  transition: all 0.2s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tab:hover {
+  background: var(--bg-warm);
+  color: var(--ink);
+}
+.tab.active {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--burgundy);
+  margin-bottom: -1px;
+}
+.tab-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  background: var(--bg-warm);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+.tab.active .tab-num {
+  background: var(--burgundy);
+  color: var(--paper);
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 48px 80px;
+}
+
+.chapter-panel {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+.chapter-panel.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chapter-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+.chapter-number {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(80px, 12vw, 130px);
+  line-height: 0.85;
+  color: var(--burgundy);
+  letter-spacing: -0.05em;
+}
+.chapter-info h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.chapter-info p {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-mute);
+  max-width: 580px;
+}
+
+/* ===== EXERCISE CARD ===== */
+.exercise {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.exercise-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 32px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(to bottom, var(--bg-warm) 0%, var(--paper) 100%);
+}
+.exercise-title-block { flex: 1; }
+.exercise-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.exercise-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--burgundy);
+}
+.exercise-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.exercise-source {
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-mute);
+}
+.exercise-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-mute);
+  background: var(--bg);
+  white-space: nowrap;
+}
+.exercise-status.done {
+  background: var(--moss);
+  color: var(--paper);
+  border-color: var(--moss);
+}
+
+.exercise-body { padding: 28px 32px; }
+.prompt {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+  padding-left: 16px;
+  border-left: 3px solid var(--ochre);
+}
+.prompt strong { color: var(--ink); font-weight: 600; }
+.prompt em { color: var(--burgundy); font-style: italic; }
+
+/* ===== INTERACTIVE ELEMENTS ===== */
+.q-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  counter-reset: q;
+}
+.q-item {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.q-item:hover { border-color: var(--ink-mute); }
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  font-weight: 500;
+}
+.q-text {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.q-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.opt {
+  padding: 6px 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.opt:hover {
+  background: var(--bg-warm);
+  border-color: var(--ink-mute);
+}
+.opt.selected {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.opt.correct {
+  background: var(--correct);
+  color: var(--paper);
+  border-color: var(--correct);
+}
+.opt.incorrect {
+  background: var(--wrong);
+  color: var(--paper);
+  border-color: var(--wrong);
+}
+.q-item.revealed { background: var(--bg-warm); }
+.q-item.revealed .q-text::after {
+  content: attr(data-explain);
+  display: block;
+  margin-top: 8px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+
+/* ===== INPUT-BASED EXERCISES ===== */
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin: 14px 0;
+  align-items: center;
+}
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+.input-label .ilabel-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.input-label .ilabel-hint {
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.num-input {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  width: 140px;
+  color: var(--ink);
+  transition: all 0.15s;
+  text-align: right;
+}
+.num-input:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px rgba(123,30,50,0.1);
+}
+.num-input.correct {
+  border-color: var(--correct);
+  background: rgba(63, 107, 58, 0.06);
+}
+.num-input.incorrect {
+  border-color: var(--wrong);
+  background: rgba(168, 50, 50, 0.06);
+}
+.feedback-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: transparent;
+}
+.feedback-icon.show.ok { color: var(--correct); }
+.feedback-icon.show.no { color: var(--wrong); }
+
+/* ===== DATA DISPLAY ===== */
+.data-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 3px 8px;
+  background: var(--bg-warm);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-soft);
+  margin: 2px;
+}
+.data-set {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--navy);
+  border-radius: 3px;
+  margin: 14px 0;
+  color: var(--ink);
+  line-height: 1.7;
+  word-spacing: 4px;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+}
+.data-table th, .data-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.data-table th {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--bg-warm); }
+.data-table td.num {
+  font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+}
+
+/* ===== BUTTONS ===== */
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 11px 22px;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  background: var(--burgundy);
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--bg-warm);
+}
+.btn-solution {
+  background: var(--ochre);
+  color: var(--paper);
+}
+.btn-solution:hover {
+  background: var(--burgundy);
+}
+.score-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-left: auto;
+}
+.score-tag strong {
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+/* ===== SOLUTION ===== */
+.solution {
+  margin-top: 22px;
+  padding: 22px 26px;
+  background: var(--bg-warm);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--moss);
+  border-radius: 3px;
+  display: none;
+}
+.solution.show { display: block; animation: fadeIn 0.4s ease; }
+.solution h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--moss);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.solution p {
+  font-family: 'Fraunces', serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.solution p:last-child { margin-bottom: 0; }
+.solution code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  background: var(--paper);
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  color: var(--burgundy);
+}
+.formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  border-radius: 3px;
+  margin: 10px 0;
+  color: var(--ink);
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.solution-step {
+  margin: 14px 0;
+  padding-left: 22px;
+  position: relative;
+}
+.solution-step::before {
+  content: attr(data-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+/* ===== STEM AND LEAF DISPLAY ===== */
+.stem-leaf {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 14px 22px;
+  margin: 10px 0;
+  line-height: 1.9;
+}
+.stem-leaf .stem-row {
+  display: grid;
+  grid-template-columns: 30px 12px 1fr;
+  gap: 4px;
+  align-items: baseline;
+}
+.stem-leaf .stem-val {
+  font-weight: 700;
+  color: var(--burgundy);
+  text-align: right;
+}
+.stem-leaf .stem-bar { color: var(--ink-mute); }
+.stem-leaf .leaves { color: var(--ink); letter-spacing: 0.3em; }
+
+/* ===== BOX PLOT ===== */
+.boxplot-svg { 
+  background: var(--paper); 
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 14px;
+  margin: 12px 0;
+  display: block;
+}
+
+/* ===== NORMAL DISTRIBUTION VISUALIZATION ===== */
+.normdist-vis {
+  display: block;
+  margin: 10px 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 12px;
+}
+
+/* ===== TABS NAVIGATION ===== */
+.exercise-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0;
+}
+.ex-tab {
+  background: transparent;
+  border: none;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  cursor: pointer;
+  position: relative;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.ex-tab:hover { color: var(--ink); }
+.ex-tab.active {
+  color: var(--burgundy);
+  border-bottom-color: var(--burgundy);
+}
+
+/* ===== SUB-PANEL ===== */
+.sub-panel { display: none; }
+.sub-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* ===== FOOTER NOTE ===== */
+footer {
+  margin-top: 60px;
+  padding: 40px 48px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+footer p {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-mute);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== INTRO TILE FOR CHAPTER OVERVIEW ===== */
+.ch-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.meta-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+  border-radius: 3px;
+}
+.meta-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+.meta-card-val {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.meta-card-val em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--burgundy);
+  font-size: 14px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ===== UTILITY ===== */
+.hl-burgundy { color: var(--burgundy); font-weight: 600; }
+.hl-navy { color: var(--navy); font-weight: 600; }
+.note {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .header { padding: 20px 20px 16px; }
+  .tabs { padding: 16px 20px 0; }
+  main { padding: 32px 20px 60px; }
+  .chapter-header { grid-template-columns: 1fr; gap: 12px; }
+  .exercise-body { padding: 20px 22px; }
+  .exercise-head { padding: 18px 22px 16px; }
+  .q-item { grid-template-columns: 1fr; }
+  .q-options { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-tag">SCST 1223 · Probability &amp; Statistical Data Analysis</span>
+      <h1 class="brand-title">Interactive <em>Exercises</em></h1>
+      <p class="brand-sub">A workbook for chapters one through four — practice, check, and reveal worked solutions.</p>
+    </div>
+    <div class="progress-meter">
+      <span class="progress-label">Exercises Completed</span>
+      <div class="progress-stats">
+        <span class="progress-num" id="prog-num">0</span>
+        <span class="progress-total">/ <span id="prog-tot">0</span></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="chapter-tabs">
+    <button class="tab active" data-ch="1"><span class="tab-num">01</span>Introduction to Statistics</button>
+    <button class="tab" data-ch="2"><span class="tab-num">02</span>Data Description</button>
+    <button class="tab" data-ch="3"><span class="tab-num">03</span>Descriptive Statistics</button>
+    <button class="tab" data-ch="4"><span class="tab-num">04</span>Probability &amp; Distributions</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===================== CHAPTER 1 ===================== -->
+<section class="chapter-panel active" id="ch-1">
+  <div class="chapter-header">
+    <div class="chapter-number">01</div>
+    <div class="chapter-info">
+      <h2>Introduction to Statistics</h2>
+      <p>Branches of statistics, types of data, and the four levels of measurement — nominal, ordinal, interval, and ratio.</p>
+    </div>
+  </div>
+
+  <div class="ch-meta">
+    <div class="meta-card"><div class="meta-card-label">Focus</div><div class="meta-card-val">Levels of Measurement<em>Classification practice</em></div></div>
+    <div class="meta-card"><div class="meta-card-label">Concepts</div><div class="meta-card-val">Nominal · Ordinal · Interval · Ratio<em>4 progressive scales</em></div></div>
+    <div class="meta-card"><div class="meta-card-label">Items</div><div class="meta-card-val">10 short prompts<em>One classification each</em></div></div>
+  </div>
+
+  <article class="exercise" data-ex="ch1-ex1">
+    <div class="exercise-head">
+      <div class="exercise-title-block">
+        <div class="exercise-label">Exercise · Chapter 1</div>
+        <h3 class="exercise-title">Identify the level of measurement</h3>
+        <div class="exercise-source">Slide 3 / Slide 85</div>
+      </div>
+      <div class="exercise-status" data-status>Not started</div>
+    </div>
+    <div class="exercise-body">
+      <p class="prompt">
+        For each of the following, decide whether the data is <strong>nominal</strong>, <strong>ordinal</strong>, <strong>interval</strong>, or <strong>ratio</strong>. Recall: <em>Nominal</em> = classification only · <em>Ordinal</em> = + order · <em>Interval</em> = + equal intervals · <em>Ratio</em> = + true zero.
+      </p>
+      <ol class="q-list" id="ch1-items">
+        <!-- items injected by JS -->
+      </ol>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="checkCh1()">Check Answers</button>
+        <button class="btn btn-ghost" onclick="resetCh1()">Reset</button>
+        <button class="btn btn-solution" onclick="revealCh1()">Reveal All</button>
+        <span class="score-tag" id="ch1-score"></span>
+      </div>
+      <div class="solution" id="ch1-sol">
+        <h4>Quick reference</h4>
+        <p><strong>Nominal:</strong> labels with no order (colors, religions, names).</p>
+        <p><strong>Ordinal:</strong> ordered categories without meaningful spacing (rankings, letter grades, difficulty ratings).</p>
+        <p><strong>Interval:</strong> ordered with equal spacing but no true zero (years AD, temperature °C).</p>
+        <p><strong>Ratio:</strong> all the above plus a meaningful zero (time, weight, age, money).</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== CHAPTER 2 ===================== -->
+<section class="chapter-panel" id="ch-2">
+  <div class="chapter-header">
+    <div class="chapter-number">02</div>
+    <div class="chapter-info">
+      <h2>Data Description</h2>
+      <p>Frequency distributions, stem-and-leaf displays, and box plots — the visual grammar of a dataset.</p>
+    </div>
+  </div>
+
+  <nav class="exercise-tabs" id="ch2-subtabs">
+    <button class="ex-tab active" data-sub="ch2-freq">Frequency Distribution</button>
+    <button class="ex-tab" data-sub="ch2-stem">Stem-and-Leaf</button>
+    <button class="ex-tab" data-sub="ch2-box">Box Plot</button>
+  </nav>
+
+  <!-- Frequency Distribution -->
+  <div class="sub-panel active" id="ch2-freq">
+    <article class="exercise" data-ex="ch2-ex1">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise · Chapter 2</div>
+          <h3 class="exercise-title">M&amp;M color frequency distribution</h3>
+          <div class="exercise-source">Categorical data exercise</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">The data below represent the colors of M&amp;Ms in a bag of plain M&amp;Ms. <strong>Count the frequency</strong> of each color and enter your tallies below.</p>
+        <div class="data-set" id="mm-data"></div>
+        <table class="data-table">
+          <thead><tr><th>Color</th><th>Your count</th><th>Check</th></tr></thead>
+          <tbody id="mm-tbl"></tbody>
+        </table>
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkMM()">Check</button>
+          <button class="btn btn-ghost" onclick="resetMM()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('mm-sol')">Show solution</button>
+        </div>
+        <div class="solution" id="mm-sol">
+          <h4>Solution</h4>
+          <p>Tallying the 45 M&amp;Ms by color gives the following frequency distribution:</p>
+          <div class="formula">Brown   | 12
+Yellow  | 10
+Red     |  9
+Orange  |  6
+Green   |  5
+Blue    |  3
+─────────────
+Total   | 45</div>
+          <p>This is a <em>frequency table for categorical data</em>. The next step would normally be a bar chart or pie chart since the categories have no inherent order.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Stem and Leaf -->
+  <div class="sub-panel" id="ch2-stem">
+    <article class="exercise" data-ex="ch2-ex2a">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise · Chapter 2 · Part (a)</div>
+          <h3 class="exercise-title">Stem-and-leaf plot — decimals</h3>
+          <div class="exercise-source">Slide 71</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">Make a stem-and-leaf plot for: <strong>2.1, 2.0, 3.2, 3.7, 1.4, 1.5, 2.6</strong>. Treat the digit before the decimal as the stem and the digit after as the leaf.</p>
+
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute); margin-bottom:8px;">Enter leaves for each stem (space-separated digits in order, smallest first):</p>
+        <div class="input-row">
+          <div class="input-label"><span class="ilabel-name">Stem 1</span></div>
+          <input type="text" class="num-input" id="stem-1a" style="width:180px;" placeholder="e.g. 4 5">
+        </div>
+        <div class="input-row">
+          <div class="input-label"><span class="ilabel-name">Stem 2</span></div>
+          <input type="text" class="num-input" id="stem-2a" style="width:180px;" placeholder="e.g. 0 1 6">
+        </div>
+        <div class="input-row">
+          <div class="input-label"><span class="ilabel-name">Stem 3</span></div>
+          <input type="text" class="num-input" id="stem-3a" style="width:180px;" placeholder="e.g. 2 7">
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkStemA()">Check</button>
+          <button class="btn btn-solution" onclick="showSol('stem-a-sol')">Show solution</button>
+        </div>
+        <div class="solution" id="stem-a-sol">
+          <h4>Worked solution</h4>
+          <p>Sorted data: <code>1.4, 1.5, 2.0, 2.1, 2.6, 3.2, 3.7</code></p>
+          <div class="stem-leaf">
+            <div class="stem-row"><span class="stem-val">1</span><span class="stem-bar">|</span><span class="leaves">4&nbsp;5</span></div>
+            <div class="stem-row"><span class="stem-val">2</span><span class="stem-bar">|</span><span class="leaves">0&nbsp;1&nbsp;6</span></div>
+            <div class="stem-row"><span class="stem-val">3</span><span class="stem-bar">|</span><span class="leaves">2&nbsp;7</span></div>
+          </div>
+          <p class="note">Units: stem = ones, leaf = tenths. So <code>1 | 4</code> represents 1.4.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="exercise" data-ex="ch2-ex2b">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise · Chapter 2 · Part (b)</div>
+          <h3 class="exercise-title">Stem-and-leaf plot — two-digit</h3>
+          <div class="exercise-source">Slide 71</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">Make a stem-and-leaf plot for: <strong>23, 19, 28, 45, 36, 47, 48, 50, 51, 13</strong>. Use the tens digit as the stem and the units digit as the leaf.</p>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute); margin-bottom:8px;">Enter leaves for each stem (space-separated, smallest first):</p>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 1</span></div><input type="text" class="num-input" id="stem-1b" style="width:180px;" placeholder="e.g. 3 9"></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 2</span></div><input type="text" class="num-input" id="stem-2b" style="width:180px;"></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 3</span></div><input type="text" class="num-input" id="stem-3b" style="width:180px;"></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 4</span></div><input type="text" class="num-input" id="stem-4b" style="width:180px;"></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 5</span></div><input type="text" class="num-input" id="stem-5b" style="width:180px;"></div>
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkStemB()">Check</button>
+          <button class="btn btn-solution" onclick="showSol('stem-b-sol')">Show solution</button>
+        </div>
+        <div class="solution" id="stem-b-sol">
+          <h4>Worked solution</h4>
+          <p>Sorted data: <code>13, 19, 23, 28, 36, 45, 47, 48, 50, 51</code></p>
+          <div class="stem-leaf">
+            <div class="stem-row"><span class="stem-val">1</span><span class="stem-bar">|</span><span class="leaves">3&nbsp;9</span></div>
+            <div class="stem-row"><span class="stem-val">2</span><span class="stem-bar">|</span><span class="leaves">3&nbsp;8</span></div>
+            <div class="stem-row"><span class="stem-val">3</span><span class="stem-bar">|</span><span class="leaves">6</span></div>
+            <div class="stem-row"><span class="stem-val">4</span><span class="stem-bar">|</span><span class="leaves">5&nbsp;7&nbsp;8</span></div>
+            <div class="stem-row"><span class="stem-val">5</span><span class="stem-bar">|</span><span class="leaves">0&nbsp;1</span></div>
+          </div>
+          <p class="note">Units: stem = tens, leaf = ones. So <code>1 | 3</code> represents 13.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Box Plot -->
+  <div class="sub-panel" id="ch2-box">
+    <article class="exercise" data-ex="ch2-ex3">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise · Chapter 2</div>
+          <h3 class="exercise-title">Five-number summary &amp; box plot</h3>
+          <div class="exercise-source">Slide 87</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">Find the five-number summary for the data and then a box plot will be drawn for you. <strong>Data:</strong> 1, 0, 3, 2, 1, 1, 7, 8, 6, 6, 7, 7.</p>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">Sorted: <code>0, 1, 1, 1, 2, 3, 6, 6, 7, 7, 7, 8</code> &middot; n = 12</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Minimum</span></div><input type="number" step="0.01" class="num-input" id="bp-min"><span class="feedback-icon" id="fb-bp-min"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Q₁</span><span class="ilabel-hint">(lower quartile)</span></div><input type="number" step="0.01" class="num-input" id="bp-q1"><span class="feedback-icon" id="fb-bp-q1"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Median</span><span class="ilabel-hint">(Q₂)</span></div><input type="number" step="0.01" class="num-input" id="bp-med"><span class="feedback-icon" id="fb-bp-med"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Q₃</span><span class="ilabel-hint">(upper quartile)</span></div><input type="number" step="0.01" class="num-input" id="bp-q3"><span class="feedback-icon" id="fb-bp-q3"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Maximum</span></div><input type="number" step="0.01" class="num-input" id="bp-max"><span class="feedback-icon" id="fb-bp-max"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkBox()">Check &amp; Draw</button>
+          <button class="btn btn-solution" onclick="showSol('box-sol')">Show solution</button>
+        </div>
+
+        <div id="boxplot-container" style="margin-top:18px;"></div>
+
+        <div class="solution" id="box-sol">
+          <h4>Worked solution</h4>
+          <p>With n = 12, the median is the average of the 6th and 7th values: <code>(3 + 6) ÷ 2 = 4.5</code>.</p>
+          <p>Lower half: <code>0, 1, 1, 1, 2, 3</code> &rarr; Q₁ = (1 + 1) ÷ 2 = <strong>1</strong></p>
+          <p>Upper half: <code>6, 6, 7, 7, 7, 8</code> &rarr; Q₃ = (7 + 7) ÷ 2 = <strong>7</strong></p>
+          <div class="formula">Min = 0   Q₁ = 1   Median = 4.5   Q₃ = 7   Max = 8
+IQR = Q₃ − Q₁ = 7 − 1 = 6</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 3 ===================== -->
+<section class="chapter-panel" id="ch-3">
+  <div class="chapter-header">
+    <div class="chapter-number">03</div>
+    <div class="chapter-info">
+      <h2>Descriptive Statistics</h2>
+      <p>Measures of central tendency and dispersion — mean, median, mode, range, variance, and standard deviation.</p>
+    </div>
+  </div>
+
+  <nav class="exercise-tabs" id="ch3-subtabs">
+    <button class="ex-tab active" data-sub="ch3-ex1">Exercise 1 · Shoe sizes</button>
+    <button class="ex-tab" data-sub="ch3-ex6">Exercise 6 · Golf scores</button>
+  </nav>
+
+  <!-- Ex 1 -->
+  <div class="sub-panel active" id="ch3-ex1">
+    <article class="exercise" data-ex="ch3-ex1">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise #1 · Chapter 3</div>
+          <h3 class="exercise-title">Mean, median, and mode of shoe sizes</h3>
+          <div class="exercise-source">Slide 26</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">The owner of a shoe shop recorded the sizes of feet of all customers who bought shoes one morning. Find <strong>(a)</strong> the mean, <strong>(b)</strong> the median, and <strong>(c)</strong> the mode.</p>
+        <div class="data-set">8, 7, 4, 5, 9, 13, 10, 8, 8, 7, 6, 5, 3, 11, 10, 8, 5, 4, 8, 6</div>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">Sorted: <code>3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 10, 10, 11, 13</code> &middot; n = 20</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mean</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="sh-mean"><span class="feedback-icon" id="fb-sh-mean"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Median</span></div><input type="number" step="0.01" class="num-input" id="sh-med"><span class="feedback-icon" id="fb-sh-med"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mode</span></div><input type="number" step="0.01" class="num-input" id="sh-mode"><span class="feedback-icon" id="fb-sh-mode"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkShoe()">Check</button>
+          <button class="btn btn-ghost" onclick="resetShoe()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('shoe-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="shoe-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="a">
+            <p><strong>Mean</strong> = sum ÷ n</p>
+            <div class="formula">Σx = 8+7+4+5+9+13+10+8+8+7+6+5+3+11+10+8+5+4+8+6 = 145
+Mean = 145 ÷ 20 = <span class="hl-burgundy">7.25</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <p><strong>Median</strong> — with n = 20 (even), take the average of the 10th and 11th values in sorted order.</p>
+            <div class="formula">10th value = 7,   11th value = 8
+Median = (7 + 8) ÷ 2 = <span class="hl-burgundy">7.5</span></div>
+          </div>
+          <div class="solution-step" data-step="c">
+            <p><strong>Mode</strong> — the value that appears most often.</p>
+            <div class="formula">8 appears 5 times — more than any other value.
+Mode = <span class="hl-burgundy">8</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Ex 6 -->
+  <div class="sub-panel" id="ch3-ex6">
+    <article class="exercise" data-ex="ch3-ex6">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise #6 · Chapter 3</div>
+          <h3 class="exercise-title">Range, variance, standard deviation</h3>
+          <div class="exercise-source">Bailey's golf scores</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">Bailey recorded her June &amp; July golf scores on her 9-hole (par 36) course. Find the <strong>range</strong>, <strong>variance</strong>, and <strong>standard deviation</strong> for the data. <em>Treat the data as a sample.</em></p>
+        <div class="data-set">45, 49, 42, 56, 41, 36, 34, 38, 41, 45, 40, 42, 41, 39, 38, 40, 39, 36, 41</div>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">n = 19</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Range</span></div><input type="number" step="0.01" class="num-input" id="g-range"><span class="feedback-icon" id="fb-g-range"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Sample variance s²</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="g-var"><span class="feedback-icon" id="fb-g-var"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Sample SD s</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="g-sd"><span class="feedback-icon" id="fb-g-sd"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkGolf()">Check</button>
+          <button class="btn btn-ghost" onclick="resetGolf()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('golf-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="golf-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="1">
+            <p><strong>Range</strong> = max − min = 56 − 34 = <span class="hl-burgundy">22</span></p>
+          </div>
+          <div class="solution-step" data-step="2">
+            <p><strong>Mean</strong>: Σx = 783, so x̄ = 783 ÷ 19 ≈ 41.21</p>
+          </div>
+          <div class="solution-step" data-step="3">
+            <p><strong>Sample variance</strong> uses n − 1 in the denominator:</p>
+            <div class="formula">s² = Σ(xᵢ − x̄)² ÷ (n − 1)
+   = 449.16 ÷ 18
+   ≈ <span class="hl-burgundy">24.95</span></div>
+          </div>
+          <div class="solution-step" data-step="4">
+            <p><strong>Standard deviation</strong>:</p>
+            <div class="formula">s = √24.95 ≈ <span class="hl-burgundy">5.00</span></div>
+          </div>
+          <p class="note">Tip: small rounding differences in the mean propagate into s². If you used x̄ = 41.21 throughout, you may get s² ≈ 24.95. A tolerance of ±0.5 is accepted on the variance and ±0.1 on the SD.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 4 ===================== -->
+<section class="chapter-panel" id="ch-4">
+  <div class="chapter-header">
+    <div class="chapter-number">04</div>
+    <div class="chapter-info">
+      <h2>Probability &amp; Distributions</h2>
+      <p>Sample spaces, the rules of probability, the binomial distribution, and the standard normal distribution.</p>
+    </div>
+  </div>
+
+  <nav class="exercise-tabs" id="ch4-subtabs">
+    <button class="ex-tab active" data-sub="ch4-basic">Basic Probability</button>
+    <button class="ex-tab" data-sub="ch4-binom">Binomial Distribution</button>
+    <button class="ex-tab" data-sub="ch4-norm">Normal Distribution</button>
+  </nav>
+
+  <!-- Basic Probability -->
+  <div class="sub-panel active" id="ch4-basic">
+    <article class="exercise" data-ex="ch4-dice">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Concept · Chapter 4</div>
+          <h3 class="exercise-title">Events on a six-sided dice</h3>
+          <div class="exercise-source">Slides 10–12</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">A six-sided dice is rolled. Let <strong>E</strong> = "lands on even" = {2, 4, 6} and <strong>P</strong> = "lands on prime" = {2, 3, 5}. Compute the following probabilities (as decimals to 3 d.p.).</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(E)</span></div><input type="number" step="0.001" class="num-input" id="d-pe"><span class="feedback-icon" id="fb-d-pe"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(E ∩ P)</span><span class="ilabel-hint">(E and P)</span></div><input type="number" step="0.001" class="num-input" id="d-pep"><span class="feedback-icon" id="fb-d-pep"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(E ∪ P)</span><span class="ilabel-hint">(E or P)</span></div><input type="number" step="0.001" class="num-input" id="d-peup"><span class="feedback-icon" id="fb-d-peup"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(Eᶜ)</span><span class="ilabel-hint">(not E)</span></div><input type="number" step="0.001" class="num-input" id="d-pec"><span class="feedback-icon" id="fb-d-pec"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkDice()">Check</button>
+          <button class="btn btn-ghost" onclick="resetDice()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('dice-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="dice-sol">
+          <h4>Worked solution</h4>
+          <p>Sample space S = {1, 2, 3, 4, 5, 6} so |S| = 6.</p>
+          <div class="formula">P(E)   = |{2,4,6}| / 6 = 3/6 = <span class="hl-burgundy">0.500</span>
+P(E∩P) = |{2}|     / 6 = 1/6 ≈ <span class="hl-burgundy">0.167</span>
+P(E∪P) = |{2,3,4,5,6}| / 6 = 5/6 ≈ <span class="hl-burgundy">0.833</span>
+P(Eᶜ)  = 1 − P(E)  = 1 − 0.5 = <span class="hl-burgundy">0.500</span></div>
+          <p class="note">Notice P(E∪P) = P(E) + P(P) − P(E∩P) = 0.5 + 0.5 − 0.167 = 0.833. ✓</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Binomial -->
+  <div class="sub-panel" id="ch4-binom">
+    <article class="exercise" data-ex="ch4-binom1">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Example · Chapter 4</div>
+          <h3 class="exercise-title">Binomial: component shock test</h3>
+          <div class="exercise-source">Slide 51</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">The probability that a component survives a shock test is <strong>3/4</strong>. Find the probability that <strong>exactly 2</strong> of the next <strong>4</strong> components tested survive. <em>Give your answer as a fraction or to 4 d.p.</em></p>
+        <div class="formula">b(x; n, p) = C(n, x) · pˣ · qⁿ⁻ˣ
+where n = 4, x = 2, p = 3/4, q = 1/4</div>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X = 2)</span><span class="ilabel-hint">(decimal, 4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="b-p2"><span class="feedback-icon" id="fb-b-p2"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkBinom()">Check</button>
+          <button class="btn btn-solution" onclick="showSol('b-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="b-sol">
+          <h4>Worked solution</h4>
+          <div class="formula">b(2; 4, 3/4) = C(4,2) · (3/4)² · (1/4)²
+            = 6 · 9/16 · 1/16
+            = 54/256
+            = 27/128
+            ≈ <span class="hl-burgundy">0.2109</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="exercise" data-ex="ch4-binom2">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise #5 · Chapter 4</div>
+          <h3 class="exercise-title">NBA championship — Team A wins in 6</h3>
+          <div class="exercise-source">Slide on Binomial application</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">In a best-of-7 NBA series, P(team A wins any single game) = 0.55. <strong>(a)</strong> What is the probability that team A wins the series in <em>exactly</em> 6 games?</p>
+        <p class="note">Hint: "Wins in 6" means A wins 3 of the first 5 (any order), then wins game 6.</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(A wins in 6)</span><span class="ilabel-hint">(decimal, 4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="b-a6"><span class="feedback-icon" id="fb-b-a6"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkNBA()">Check</button>
+          <button class="btn btn-solution" onclick="showSol('nba-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="nba-sol">
+          <h4>Worked solution</h4>
+          <p>A wins exactly 3 of the first 5 (binomial), then wins game 6:</p>
+          <div class="formula">P = C(5,3) · (0.55)³ · (0.45)² · (0.55)
+   = 10 · 0.166375 · 0.2025 · 0.55
+   ≈ <span class="hl-burgundy">0.1853</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Normal Distribution -->
+  <div class="sub-panel" id="ch4-norm">
+    <article class="exercise" data-ex="ch4-norm1">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise #8.1 · Chapter 4</div>
+          <h3 class="exercise-title">Normal distribution probabilities</h3>
+          <div class="exercise-source">μ = 30, σ = 4</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">X is normally distributed with mean <strong>μ = 30</strong> and standard deviation <strong>σ = 4</strong>. Standardize using <code>Z = (X − μ) / σ</code> and use the Z-table.</p>
+
+        <svg class="normdist-vis" viewBox="0 0 600 180" width="100%" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="bell-grad" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#7B1E32" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#7B1E32" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <path id="bell" d="" fill="url(#bell-grad)" stroke="#7B1E32" stroke-width="1.5"/>
+          <line x1="50" y1="150" x2="550" y2="150" stroke="#1A1812" stroke-width="1"/>
+          <g font-family="JetBrains Mono" font-size="10" fill="#847C6C">
+            <text x="50" y="168">18</text>
+            <text x="175" y="168">24</text>
+            <text x="300" y="168" text-anchor="middle">30</text>
+            <text x="425" y="168">36</text>
+            <text x="525" y="168">42</text>
+          </g>
+          <line x1="300" y1="150" x2="300" y2="40" stroke="#1A1812" stroke-dasharray="3 3" stroke-width="0.7"/>
+          <text x="300" y="32" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="12" fill="#1A1812">μ = 30</text>
+        </svg>
+        <script>
+        // Draw the bell curve
+        document.addEventListener('DOMContentLoaded', () => {
+          const pts = [];
+          for (let x = 50; x <= 550; x += 5) {
+            const z = (x - 300) / 50;
+            const y = 150 - 110 * Math.exp(-z*z/2);
+            pts.push(`${x},${y}`);
+          }
+          const bell = document.getElementById('bell');
+          if (bell) bell.setAttribute('d', `M50,150 L${pts.join(' L')} L550,150 Z`);
+        });
+        </script>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X ≤ 40)</span><span class="ilabel-hint">(4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="n-a"><span class="feedback-icon" id="fb-n-a"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X ≥ 21)</span><span class="ilabel-hint">(4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="n-b"><span class="feedback-icon" id="fb-n-b"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(18 ≤ X ≤ 35)</span><span class="ilabel-hint">(4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="n-c"><span class="feedback-icon" id="fb-n-c"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkNorm()">Check</button>
+          <button class="btn btn-ghost" onclick="resetNorm()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('norm-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="norm-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="a">
+            <div class="formula">Z = (40 − 30) / 4 = 2.50
+P(X ≤ 40) = P(Z ≤ 2.50) = <span class="hl-burgundy">0.9938</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <div class="formula">Z = (21 − 30) / 4 = −2.25
+P(X ≥ 21) = P(Z ≥ −2.25) = P(Z ≤ 2.25) = <span class="hl-burgundy">0.9878</span></div>
+          </div>
+          <div class="solution-step" data-step="c">
+            <div class="formula">Z₁ = (18 − 30) / 4 = −3.00     Z₂ = (35 − 30) / 4 = 1.25
+P(18 ≤ X ≤ 35) = P(Z ≤ 1.25) − P(Z ≤ −3.00)
+              = 0.8944 − 0.0013
+              ≈ <span class="hl-burgundy">0.8931</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="exercise" data-ex="ch4-norm2">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Exercise #8.2 · Chapter 4</div>
+          <h3 class="exercise-title">Radar speeds — exceeding 100 km/h</h3>
+          <div class="exercise-source">μ = 90, σ = 10</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">Speeds of cars on a motorway are normally distributed with mean <strong>90 km/h</strong> and standard deviation <strong>10 km/h</strong>. What is the probability that a randomly chosen car is travelling at <em>more than</em> 100 km/h?</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X &gt; 100)</span><span class="ilabel-hint">(4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="n2-a"><span class="feedback-icon" id="fb-n2-a"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkNorm2()">Check</button>
+          <button class="btn btn-solution" onclick="showSol('norm2-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="norm2-sol">
+          <h4>Worked solution</h4>
+          <div class="formula">Z = (100 − 90) / 10 = 1.00
+P(X &gt; 100) = P(Z &gt; 1.00) = 1 − P(Z ≤ 1.00)
+            = 1 − 0.8413
+            = <span class="hl-burgundy">0.1587</span></div>
+          <p class="note">About <strong>15.87%</strong> of cars exceed 100 km/h.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <p>Chapter five — point estimation and hypothesis testing — picks up where this leaves off. Each exercise here builds the foundation you'll lean on there.</p>
+</footer>
+</main>
+
+<script>
+/* ============================================================
+   PROGRESS STATE
+   ============================================================ */
+const state = {
+  completed: new Set(),
+  totalExercises: 0,
+};
+
+function markDone(exId) {
+  state.completed.add(exId);
+  const ex = document.querySelector(`[data-ex="${exId}"]`);
+  if (ex) {
+    const status = ex.querySelector('[data-status]');
+    if (status) {
+      status.textContent = 'Completed';
+      status.classList.add('done');
+    }
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  document.getElementById('prog-num').textContent = state.completed.size;
+  document.getElementById('prog-tot').textContent = state.totalExercises;
+  const pct = state.totalExercises ? (state.completed.size / state.totalExercises) * 100 : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+// Count exercises on load
+document.addEventListener('DOMContentLoaded', () => {
+  state.totalExercises = document.querySelectorAll('[data-ex]').length;
+  updateProgress();
+});
+
+/* ============================================================
+   TAB NAVIGATION
+   ============================================================ */
+document.querySelectorAll('#chapter-tabs .tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('#chapter-tabs .tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.chapter-panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('ch-' + t.dataset.ch).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+document.querySelectorAll('.exercise-tabs').forEach(group => {
+  group.querySelectorAll('.ex-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      group.querySelectorAll('.ex-tab').forEach(x => x.classList.remove('active'));
+      // hide all sub-panels in the same chapter parent
+      const parent = group.closest('.chapter-panel');
+      parent.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+      t.classList.add('active');
+      parent.querySelector('#' + t.dataset.sub).classList.add('active');
+    });
+  });
+});
+
+function showSol(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('show');
+}
+
+/* ============================================================
+   CHAPTER 1 — LEVEL OF MEASUREMENT
+   ============================================================ */
+const ch1Items = [
+  { text: "Flavours of frozen yogurt",                                       ans: "nominal",  explain: "Categories without order — labels only." },
+  { text: "Amount of money in savings accounts",                             ans: "ratio",    explain: "Has a true zero (₹0 means no money) and equal intervals." },
+  { text: "Students classified by reading ability: Above avg, Below avg, Normal", ans: "ordinal", explain: "Order matters, but the gaps between categories aren't equal." },
+  { text: "Letter grades on an English essay (A, B, C, …)",                  ans: "ordinal",  explain: "Ranked categories without equal numerical spacing." },
+  { text: "Religions",                                                       ans: "nominal",  explain: "Names with no inherent ranking." },
+  { text: "Commuting times to work",                                         ans: "ratio",    explain: "Zero minutes is a true zero; ratios are meaningful." },
+  { text: "Ages (in years) of art students",                                 ans: "ratio",    explain: "Age has a true zero (birth) and equal intervals." },
+  { text: "Ice cream flavour preference",                                    ans: "nominal",  explain: "Flavour names — no inherent order." },
+  { text: "Years of important historical events (e.g. 1776, 1969)",          ans: "interval", explain: "Equal intervals, but year zero is arbitrary — no true zero." },
+  { text: "Instructors classified as: Easy, Difficult, or Impossible",       ans: "ordinal",  explain: "Ordered difficulty levels without equal gaps." },
+];
+
+const opts = ["nominal", "ordinal", "interval", "ratio"];
+const list = document.getElementById('ch1-items');
+ch1Items.forEach((item, idx) => {
+  const li = document.createElement('li');
+  li.className = 'q-item';
+  li.dataset.idx = idx;
+  li.dataset.explain = item.explain;
+  li.innerHTML = `
+    <span class="q-num">${String(idx+1).padStart(2,'0')}</span>
+    <div class="q-text">${item.text}</div>
+    <div class="q-options">
+      ${opts.map(o => `<button class="opt" data-val="${o}">${o}</button>`).join('')}
+    </div>
+  `;
+  list.appendChild(li);
+  li.querySelectorAll('.opt').forEach(b => {
+    b.addEventListener('click', () => {
+      li.querySelectorAll('.opt').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      li.dataset.chosen = b.dataset.val;
+    });
+  });
+});
+
+function checkCh1() {
+  let correct = 0;
+  const items = document.querySelectorAll('#ch1-items .q-item');
+  items.forEach((li, idx) => {
+    const chosen = li.dataset.chosen;
+    const ans = ch1Items[idx].ans;
+    li.querySelectorAll('.opt').forEach(b => {
+      b.classList.remove('correct','incorrect');
+      if (b.dataset.val === ans) b.classList.add('correct');
+      else if (chosen && b.dataset.val === chosen && chosen !== ans) b.classList.add('incorrect');
+    });
+    li.classList.add('revealed');
+    if (chosen === ans) correct++;
+  });
+  document.getElementById('ch1-score').innerHTML = `Score: <strong>${correct} / ${ch1Items.length}</strong>`;
+  if (correct === ch1Items.length) markDone('ch1-ex1');
+}
+function resetCh1() {
+  document.querySelectorAll('#ch1-items .q-item').forEach(li => {
+    li.classList.remove('revealed');
+    delete li.dataset.chosen;
+    li.querySelectorAll('.opt').forEach(b => b.classList.remove('selected','correct','incorrect'));
+  });
+  document.getElementById('ch1-score').textContent = '';
+}
+function revealCh1() { checkCh1(); }
+
+/* ============================================================
+   CHAPTER 2 — M&M FREQUENCY
+   ============================================================ */
+const mmRaw = [
+  'Yellow','Orange','Brown','Green','Green',
+  'Blue','Brown','Red','Brown','Brown',
+  'Orange','Brown','Red','Brown','Red',
+  'Green','Brown','Red','Green','Yellow',
+  'Yellow','Red','Red','Brown','Orange',
+  'Yellow','Orange','Red','Orange','Blue',
+  'Brown','Red','Yellow','Brown','Red',
+  'Brown','Yellow','Yellow','Blue','Yellow',
+  'Yellow','Brown','Yellow','Green','Orange'
+];
+const mmAnswer = { Brown: 12, Yellow: 10, Red: 9, Orange: 6, Green: 5, Blue: 3 };
+
+document.getElementById('mm-data').textContent = mmRaw.join(' · ');
+
+const mmTbl = document.getElementById('mm-tbl');
+Object.keys(mmAnswer).forEach(c => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${c}</td><td class="num"><input type="number" min="0" class="num-input" id="mm-${c}" style="width:80px;"></td><td><span class="feedback-icon" id="fb-mm-${c}"></span></td>`;
+  mmTbl.appendChild(tr);
+});
+
+function checkMM() {
+  let correct = 0;
+  let total = Object.keys(mmAnswer).length;
+  Object.entries(mmAnswer).forEach(([c, ans]) => {
+    const input = document.getElementById('mm-' + c);
+    const fb = document.getElementById('fb-mm-' + c);
+    const v = parseFloat(input.value);
+    if (v === ans) { input.classList.add('correct'); input.classList.remove('incorrect'); fb.textContent = '✓'; fb.className = 'feedback-icon show ok'; correct++; }
+    else { input.classList.add('incorrect'); input.classList.remove('correct'); fb.textContent = '✗'; fb.className = 'feedback-icon show no'; }
+  });
+  if (correct === total) markDone('ch2-ex1');
+}
+function resetMM() {
+  Object.keys(mmAnswer).forEach(c => {
+    const input = document.getElementById('mm-' + c);
+    input.value = '';
+    input.classList.remove('correct','incorrect');
+    document.getElementById('fb-mm-' + c).className = 'feedback-icon';
+  });
+}
+
+/* ============================================================
+   STEM AND LEAF CHECK
+   ============================================================ */
+function parseLeaves(s) {
+  return s.trim().split(/\s+/).filter(x => x.length).map(x => parseInt(x, 10)).filter(x => !isNaN(x));
+}
+function arrEq(a, b) { return a.length === b.length && a.every((v, i) => v === b[i]); }
+
+function checkStemA() {
+  const target = { '1': [4,5], '2': [0,1,6], '3': [2,7] };
+  let ok = true;
+  ['1','2','3'].forEach(s => {
+    const input = document.getElementById('stem-' + s + 'a');
+    const got = parseLeaves(input.value);
+    if (arrEq(got, target[s])) input.classList.add('correct'), input.classList.remove('incorrect');
+    else { input.classList.add('incorrect'); input.classList.remove('correct'); ok = false; }
+  });
+  if (ok) markDone('ch2-ex2a');
+}
+function checkStemB() {
+  const target = { '1': [3,9], '2': [3,8], '3': [6], '4': [5,7,8], '5': [0,1] };
+  let ok = true;
+  ['1','2','3','4','5'].forEach(s => {
+    const input = document.getElementById('stem-' + s + 'b');
+    const got = parseLeaves(input.value);
+    if (arrEq(got, target[s])) input.classList.add('correct'), input.classList.remove('incorrect');
+    else { input.classList.add('incorrect'); input.classList.remove('correct'); ok = false; }
+  });
+  if (ok) markDone('ch2-ex2b');
+}
+
+/* ============================================================
+   BOX PLOT EXERCISE
+   ============================================================ */
+function setFb(id, ok) {
+  const fb = document.getElementById('fb-' + id);
+  if (!fb) return;
+  if (ok === null) { fb.className = 'feedback-icon'; fb.textContent = ''; return; }
+  fb.textContent = ok ? '✓' : '✗';
+  fb.className = 'feedback-icon show ' + (ok ? 'ok' : 'no');
+}
+function setVal(id, ok) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  input.classList.remove('correct','incorrect');
+  if (ok === true) input.classList.add('correct');
+  else if (ok === false) input.classList.add('incorrect');
+}
+function approxEq(a, b, tol=0.01) { return Math.abs(a-b) <= tol; }
+
+function checkBox() {
+  const targets = { 'bp-min': 0, 'bp-q1': 1, 'bp-med': 4.5, 'bp-q3': 7, 'bp-max': 8 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  drawBoxPlot();
+  if (allOk) markDone('ch2-ex3');
+}
+
+function drawBoxPlot() {
+  const vals = ['bp-min','bp-q1','bp-med','bp-q3','bp-max'].map(id => parseFloat(document.getElementById(id).value));
+  if (vals.some(isNaN)) {
+    document.getElementById('boxplot-container').innerHTML = '<p class="note">Fill all five values to see your box plot.</p>';
+    return;
+  }
+  const [min, q1, med, q3, max] = vals;
+  const W = 600, H = 160, padL = 50, padR = 30;
+  const dataMin = 0, dataMax = 10;
+  const scale = x => padL + (x - dataMin) / (dataMax - dataMin) * (W - padL - padR);
+
+  const svg = `
+  <svg class="boxplot-svg" viewBox="0 0 ${W} ${H}" width="100%">
+    <line x1="${padL}" y1="${H-40}" x2="${W-padR}" y2="${H-40}" stroke="#4A453B" stroke-width="1"/>
+    ${[0,1,2,3,4,5,6,7,8,9,10].map(v => `
+      <line x1="${scale(v)}" y1="${H-44}" x2="${scale(v)}" y2="${H-36}" stroke="#847C6C" stroke-width="0.7"/>
+      <text x="${scale(v)}" y="${H-22}" font-family="JetBrains Mono" font-size="10" fill="#847C6C" text-anchor="middle">${v}</text>
+    `).join('')}
+    <line x1="${scale(min)}" y1="${H-90}" x2="${scale(q1)}" y2="${H-90}" stroke="#1B3551" stroke-width="1.5"/>
+    <line x1="${scale(q3)}" y1="${H-90}" x2="${scale(max)}" y2="${H-90}" stroke="#1B3551" stroke-width="1.5"/>
+    <line x1="${scale(min)}" y1="${H-105}" x2="${scale(min)}" y2="${H-75}" stroke="#1B3551" stroke-width="1.5"/>
+    <line x1="${scale(max)}" y1="${H-105}" x2="${scale(max)}" y2="${H-75}" stroke="#1B3551" stroke-width="1.5"/>
+    <rect x="${scale(q1)}" y="${H-115}" width="${scale(q3)-scale(q1)}" height="50" fill="#7B1E32" fill-opacity="0.15" stroke="#7B1E32" stroke-width="1.5"/>
+    <line x1="${scale(med)}" y1="${H-115}" x2="${scale(med)}" y2="${H-65}" stroke="#7B1E32" stroke-width="2.5"/>
+    <g font-family="JetBrains Mono" font-size="9" fill="#1A1812">
+      <text x="${scale(min)}" y="${H-120}" text-anchor="middle">min ${min}</text>
+      <text x="${scale(q1)}" y="${H-120}" text-anchor="middle">Q₁ ${q1}</text>
+      <text x="${scale(med)}" y="${H-125}" text-anchor="middle" font-weight="700" fill="#7B1E32">med ${med}</text>
+      <text x="${scale(q3)}" y="${H-120}" text-anchor="middle">Q₃ ${q3}</text>
+      <text x="${scale(max)}" y="${H-120}" text-anchor="middle">max ${max}</text>
+    </g>
+  </svg>`;
+  document.getElementById('boxplot-container').innerHTML = svg;
+}
+
+/* ============================================================
+   CHAPTER 3 — SHOE SIZES
+   ============================================================ */
+function checkShoe() {
+  const targets = { 'sh-mean': 7.25, 'sh-med': 7.5, 'sh-mode': 8 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, 0.05);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('ch3-ex1');
+}
+function resetShoe() {
+  ['sh-mean','sh-med','sh-mode'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 3 — GOLF (Range, Variance, SD)
+   ============================================================ */
+function checkGolf() {
+  const targets = { 'g-range': 22, 'g-var': 24.95, 'g-sd': 5.00 };
+  const tols = { 'g-range': 0.05, 'g-var': 0.5, 'g-sd': 0.1 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, tols[id]);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('ch3-ex6');
+}
+function resetGolf() {
+  ['g-range','g-var','g-sd'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 4 — DICE PROBABILITY
+   ============================================================ */
+function checkDice() {
+  const targets = { 'd-pe': 0.5, 'd-pep': 1/6, 'd-peup': 5/6, 'd-pec': 0.5 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, 0.005);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('ch4-dice');
+}
+function resetDice() {
+  ['d-pe','d-pep','d-peup','d-pec'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 4 — BINOMIAL
+   ============================================================ */
+function checkBinom() {
+  const ans = 27/128;
+  const v = parseFloat(document.getElementById('b-p2').value);
+  const ok = !isNaN(v) && approxEq(v, ans, 0.001);
+  setVal('b-p2', ok); setFb('b-p2', ok);
+  if (ok) markDone('ch4-binom1');
+}
+function checkNBA() {
+  const ans = 0.1853;
+  const v = parseFloat(document.getElementById('b-a6').value);
+  const ok = !isNaN(v) && approxEq(v, ans, 0.002);
+  setVal('b-a6', ok); setFb('b-a6', ok);
+  if (ok) markDone('ch4-binom2');
+}
+
+/* ============================================================
+   CHAPTER 4 — NORMAL
+   ============================================================ */
+function checkNorm() {
+  const targets = { 'n-a': 0.9938, 'n-b': 0.9878, 'n-c': 0.8931 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, 0.005);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('ch4-norm1');
+}
+function resetNorm() {
+  ['n-a','n-b','n-c'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+function checkNorm2() {
+  const ans = 0.1587;
+  const v = parseFloat(document.getElementById('n2-a').value);
+  const ok = !isNaN(v) && approxEq(v, ans, 0.005);
+  setVal('n2-a', ok); setFb('n2-a', ok);
+  if (ok) markDone('ch4-norm2');
+}
+</script>
+
+</body>
+</html>
