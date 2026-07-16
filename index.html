@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#F6F0E2" />
 <title>SCST1223 · Interactive Exercises · Chapters 1–4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +39,10 @@ html, body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -794,15 +801,364 @@ footer p {
   margin-top: 8px;
 }
 
-@media (max-width: 768px) {
-  .header { padding: 20px 20px 16px; }
-  .tabs { padding: 16px 20px 0; }
-  main { padding: 32px 20px 60px; }
-  .chapter-header { grid-template-columns: 1fr; gap: 12px; }
-  .exercise-body { padding: 20px 22px; }
-  .exercise-head { padding: 18px 22px 16px; }
-  .q-item { grid-template-columns: 1fr; }
-  .q-options { justify-content: flex-start; }
+/* ===== PRACTICE BANNER ===== */
+.practice-banner {
+  background: linear-gradient(135deg, var(--paper) 0%, var(--bg-warm) 100%);
+  border-left: 3px solid var(--ochre);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  border-radius: 3px;
+}
+.practice-banner-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 6px;
+}
+.practice-banner-text {
+  font-family: 'Fraunces', serif;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0;
+}
+/* Small helper text ("Enter leaves…", "Sorted: …") */
+.helper-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.helper-mono code {
+  font-size: 12.5px;
+  background: var(--bg-warm);
+  padding: 1px 5px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .practice-banner { padding: 16px 18px; margin-bottom: 22px; }
+  .practice-banner-tag { font-size: 10px; }
+  .practice-banner-text { font-size: 14px; }
+  .helper-mono { font-size: 11.5px; }
+  .helper-mono code { font-size: 11px; }
+}
+
+/* =========================================================
+   MOBILE OPTIMIZATION — Tablet & below
+   ========================================================= */
+@media (max-width: 900px) {
+  /* Header — more compact, horizontal layout preserved when possible */
+  .header {
+    padding: 16px 18px 12px;
+    position: sticky;
+  }
+  .header-inner {
+    gap: 14px;
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .brand-title { font-size: 26px; }
+  .brand-tag { font-size: 10px; }
+  .brand-sub { font-size: 13px; margin-top: 2px; }
+
+  /* Progress meter → compact horizontal row on mobile */
+  .progress-meter {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .progress-label {
+    flex: 0 0 auto;
+    font-size: 10px;
+  }
+  .progress-stats { flex: 0 0 auto; margin-left: auto; }
+  .progress-num { font-size: 22px; }
+  .progress-total { font-size: 14px; }
+  .progress-bar {
+    order: 3;
+    width: 100%;
+    flex-basis: 100%;
+    height: 4px;
+  }
+
+  /* Chapter tabs — horizontally scrollable */
+  .tabs {
+    padding: 12px 12px 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 11px 14px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .tab-num { font-size: 10px; padding: 2px 6px; }
+
+  /* Main content padding */
+  main { padding: 24px 16px 60px; }
+
+  /* Chapter header — stack cleanly */
+  .chapter-header {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+  }
+  .chapter-number {
+    font-size: 68px;
+    line-height: 0.85;
+  }
+  .chapter-info h2 { font-size: 22px; }
+  .chapter-info p { font-size: 14px; line-height: 1.5; }
+
+  /* Meta cards — single column */
+  .ch-meta {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .meta-card { padding: 14px 16px; }
+  .meta-card-val { font-size: 18px; }
+  .meta-card-val em { font-size: 12px; }
+
+  /* Exercise sub-tabs — horizontally scrollable */
+  .exercise-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 16px;
+  }
+  .exercise-tabs::-webkit-scrollbar { display: none; }
+  .ex-tab {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  /* Exercise cards */
+  .exercise { margin-bottom: 22px; }
+  .exercise-head {
+    padding: 16px 18px 14px;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .exercise-label { font-size: 10px; }
+  .exercise-label::before { width: 18px; }
+  .exercise-title { font-size: 18px; line-height: 1.25; }
+  .exercise-source { font-size: 11px; }
+  .exercise-status {
+    font-size: 10px;
+    padding: 5px 10px;
+    align-self: flex-start;
+  }
+  .exercise-body { padding: 18px; }
+
+  /* Prompt */
+  .prompt {
+    font-size: 14.5px;
+    padding-left: 12px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  /* Q-list (Ch1 multi-choice) */
+  .q-item {
+    grid-template-columns: 28px 1fr;
+    gap: 8px 10px;
+    padding: 12px 14px;
+  }
+  .q-num { font-size: 12px; }
+  .q-text { font-size: 14px; }
+  .q-options {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .opt {
+    padding: 9px 12px;
+    font-size: 11px;
+    min-height: 36px;
+    flex: 1 1 calc(50% - 3px);
+    text-align: center;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+  }
+  .q-item.revealed .q-text::after { font-size: 12.5px; margin-top: 6px; }
+
+  /* Input rows — stack label above input, full-width input */
+  .input-row {
+    display: block;
+    margin: 14px 0;
+    position: relative;
+  }
+  .input-label {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .input-label .ilabel-hint { font-size: 12px; }
+  .num-input {
+    width: 100% !important;
+    text-align: left;
+    padding: 12px 40px 12px 14px;
+    font-size: 16px;              /* prevents iOS auto-zoom */
+    box-sizing: border-box;
+  }
+  .feedback-icon {
+    position: absolute;
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+
+  /* Data set */
+  .data-set {
+    font-size: 12.5px;
+    padding: 12px 14px;
+    line-height: 1.85;
+    word-spacing: 2px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Data tables — horizontally scrollable wrapper effect */
+  .data-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .data-table thead, .data-table tbody, .data-table tr {
+    display: table;
+    width: 100%;
+    table-layout: auto;
+  }
+  .data-table th, .data-table td {
+    padding: 8px 10px;
+  }
+  .data-table th {
+    font-size: 10px;
+  }
+
+  /* Formula blocks — scrollable when long, smaller font */
+  .formula {
+    font-size: 11.5px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    line-height: 1.65;
+  }
+
+  /* Action row — stack buttons full-width */
+  .action-row {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    margin-top: 20px;
+  }
+  .btn {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 13px;
+    justify-content: center;
+    min-height: 44px;    /* iOS touch target */
+  }
+  .score-tag {
+    margin-left: 0;
+    text-align: center;
+    padding-top: 6px;
+    font-size: 12px;
+  }
+
+  /* Solution box */
+  .solution {
+    padding: 18px 20px;
+    margin-top: 18px;
+  }
+  .solution p { font-size: 14.5px; line-height: 1.6; }
+  .solution code { font-size: 12.5px; }
+  .solution-step { padding-left: 18px; margin: 12px 0; }
+  .solution-step::before { font-size: 11px; }
+
+  /* Stem-and-leaf plot */
+  .stem-leaf {
+    font-size: 13px;
+    padding: 12px 16px;
+    display: block;
+    overflow-x: auto;
+  }
+  .stem-leaf .stem-row {
+    grid-template-columns: 26px 10px 1fr;
+  }
+
+  /* Box plot & normal dist SVGs already responsive via viewBox */
+  .boxplot-svg, .normdist-vis { padding: 8px; }
+
+  /* Footer */
+  footer { padding: 32px 20px; margin-top: 40px; }
+  footer p { font-size: 13px; }
+}
+
+/* =========================================================
+   SMALL PHONES — tighter still
+   ========================================================= */
+@media (max-width: 480px) {
+  .header { padding: 14px 14px 10px; }
+  .brand-title { font-size: 22px; }
+  .brand-tag { font-size: 9px; letter-spacing: 0.12em; }
+  .brand-sub { font-size: 12.5px; }
+
+  .tabs { padding: 10px 12px 0; gap: 2px; }
+  .tab { padding: 10px 12px; font-size: 11px; }
+
+  main { padding: 20px 14px 50px; }
+
+  .chapter-number { font-size: 56px; }
+  .chapter-info h2 { font-size: 20px; }
+  .chapter-info p { font-size: 13px; }
+
+  .meta-card { padding: 12px 14px; }
+  .meta-card-val { font-size: 16px; }
+
+  .exercise-title { font-size: 16.5px; }
+  .exercise-head { padding: 14px 16px 12px; }
+  .exercise-body { padding: 16px 16px 18px; }
+  .prompt { font-size: 14px; padding-left: 10px; }
+
+  .q-item { padding: 11px 12px; }
+  .opt { font-size: 10px; padding: 8px 10px; }
+
+  .formula { font-size: 11px; padding: 9px 11px; }
+  .data-set { font-size: 12px; }
+
+  .solution { padding: 16px 18px; }
+  .solution p { font-size: 14px; }
+
+  .stem-leaf { font-size: 12.5px; }
+
+  .num-input { padding: 11px 38px 11px 12px; font-size: 16px; }
+  .feedback-icon { right: 10px; bottom: 11px; }
 }
 </style>
 </head>
@@ -954,7 +1310,7 @@ Total   | 45</div>
       <div class="exercise-body">
         <p class="prompt">Make a stem-and-leaf plot for: <strong>2.1, 2.0, 3.2, 3.7, 1.4, 1.5, 2.6</strong>. Treat the digit before the decimal as the stem and the digit after as the leaf.</p>
 
-        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute); margin-bottom:8px;">Enter leaves for each stem (space-separated digits in order, smallest first):</p>
+        <p class="helper-mono">Enter leaves for each stem (space-separated digits in order, smallest first):</p>
         <div class="input-row">
           <div class="input-label"><span class="ilabel-name">Stem 1</span></div>
           <input type="text" class="num-input" id="stem-1a" style="width:180px;" placeholder="e.g. 4 5">
@@ -995,7 +1351,7 @@ Total   | 45</div>
       </div>
       <div class="exercise-body">
         <p class="prompt">Make a stem-and-leaf plot for: <strong>23, 19, 28, 45, 36, 47, 48, 50, 51, 13</strong>. Use the tens digit as the stem and the units digit as the leaf.</p>
-        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute); margin-bottom:8px;">Enter leaves for each stem (space-separated, smallest first):</p>
+        <p class="helper-mono">Enter leaves for each stem (space-separated, smallest first):</p>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 1</span></div><input type="text" class="num-input" id="stem-1b" style="width:180px;" placeholder="e.g. 3 9"></div>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 2</span></div><input type="text" class="num-input" id="stem-2b" style="width:180px;"></div>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Stem 3</span></div><input type="text" class="num-input" id="stem-3b" style="width:180px;"></div>
@@ -1034,7 +1390,7 @@ Total   | 45</div>
       </div>
       <div class="exercise-body">
         <p class="prompt">Find the five-number summary for the data and then a box plot will be drawn for you. <strong>Data:</strong> 1, 0, 3, 2, 1, 1, 7, 8, 6, 6, 7, 7.</p>
-        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">Sorted: <code>0, 1, 1, 1, 2, 3, 6, 6, 7, 7, 7, 8</code> &middot; n = 12</p>
+        <p class="helper-mono">Sorted: <code>0, 1, 1, 1, 2, 3, 6, 6, 7, 7, 7, 8</code> &middot; n = 12</p>
 
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Minimum</span></div><input type="number" step="0.01" class="num-input" id="bp-min"><span class="feedback-icon" id="fb-bp-min"></span></div>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Q₁</span><span class="ilabel-hint">(lower quartile)</span></div><input type="number" step="0.01" class="num-input" id="bp-q1"><span class="feedback-icon" id="fb-bp-q1"></span></div>
@@ -1098,7 +1454,7 @@ IQR = Q₃ − Q₁ = 7 − 1 = 6</div>
       <div class="exercise-body">
         <p class="prompt">The owner of a shoe shop recorded the sizes of feet of all customers who bought shoes one morning. Find <strong>(a)</strong> the mean, <strong>(b)</strong> the median, and <strong>(c)</strong> the mode.</p>
         <div class="data-set">8, 7, 4, 5, 9, 13, 10, 8, 8, 7, 6, 5, 3, 11, 10, 8, 5, 4, 8, 6</div>
-        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">Sorted: <code>3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 10, 10, 11, 13</code> &middot; n = 20</p>
+        <p class="helper-mono">Sorted: <code>3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 10, 10, 11, 13</code> &middot; n = 20</p>
 
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Mean</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="sh-mean"><span class="feedback-icon" id="fb-sh-mean"></span></div>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Median</span></div><input type="number" step="0.01" class="num-input" id="sh-med"><span class="feedback-icon" id="fb-sh-med"></span></div>
@@ -1146,7 +1502,7 @@ Mode = <span class="hl-burgundy">8</span></div>
       <div class="exercise-body">
         <p class="prompt">Bailey recorded her June &amp; July golf scores on her 9-hole (par 36) course. Find the <strong>range</strong>, <strong>variance</strong>, and <strong>standard deviation</strong> for the data. <em>Treat the data as a sample.</em></p>
         <div class="data-set">45, 49, 42, 56, 41, 36, 34, 38, 41, 45, 40, 42, 41, 39, 38, 40, 39, 36, 41</div>
-        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">n = 19</p>
+        <p class="helper-mono">n = 19</p>
 
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Range</span></div><input type="number" step="0.01" class="num-input" id="g-range"><span class="feedback-icon" id="fb-g-range"></span></div>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Sample variance s²</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="g-var"><span class="feedback-icon" id="fb-g-var"></span></div>
@@ -1184,9 +1540,9 @@ Mode = <span class="hl-burgundy">8</span></div>
 
   <!-- Ch3 Practice Questions -->
   <div class="sub-panel" id="ch3-practice">
-    <div style="background: linear-gradient(135deg, var(--paper) 0%, var(--bg-warm) 100%); border-left: 3px solid var(--ochre); padding: 20px 24px; margin-bottom: 28px; border-radius: 3px;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ochre); margin-bottom: 6px;">✦ Fresh Practice</div>
-      <p style="font-family: 'Fraunces', serif; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; margin: 0;">Four new questions modelled on Exercises 1, 3, 5, and 6 — different data, same techniques. Work them by hand first, then check.</p>
+    <div class="practice-banner">
+      <div class="practice-banner-tag">✦ Fresh Practice</div>
+      <p class="practice-banner-text">Four new questions modelled on Exercises 1, 3, 5, and 6 — different data, same techniques. Work them by hand first, then check.</p>
     </div>
 
     <!-- Practice 3A: Study Hours (Ex #1 pattern) -->
@@ -1315,7 +1671,7 @@ Mean = 4930 ÷ 40 = <span class="hl-burgundy">123.25 g</span></div>
       <div class="exercise-body">
         <p class="prompt">The final exam scores of <strong>15 students</strong> are sorted below. Find Q₁, Q₃, P₆₀, and the percentile corresponding to the value <strong>68</strong>.</p>
         <div class="data-set">42, 55, 58, 61, 63, 65, 68, 70, 72, 74, 76, 78, 81, 85, 92</div>
-        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">n = 15</p>
+        <p class="helper-mono">n = 15</p>
 
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Q₁</span><span class="ilabel-hint">(25th percentile)</span></div><input type="number" step="0.01" class="num-input" id="p3c-q1"><span class="feedback-icon" id="fb-p3c-q1"></span></div>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Q₃</span><span class="ilabel-hint">(75th percentile)</span></div><input type="number" step="0.01" class="num-input" id="p3c-q3"><span class="feedback-icon" id="fb-p3c-q3"></span></div>
@@ -1368,7 +1724,7 @@ Percentile = (6 / 15) × 100 = <span class="hl-burgundy">40</span></div>
       <div class="exercise-body">
         <p class="prompt">A pizza shop recorded delivery times (in minutes) for <strong>16 randomly chosen orders</strong>. Find the <strong>range</strong>, <strong>sample variance</strong>, and <strong>sample standard deviation</strong>.</p>
         <div class="data-set">22, 28, 25, 30, 19, 27, 35, 24, 26, 29, 32, 21, 25, 33, 27, 24</div>
-        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">n = 16</p>
+        <p class="helper-mono">n = 16</p>
 
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Range</span></div><input type="number" step="0.01" class="num-input" id="p3d-range"><span class="feedback-icon" id="fb-p3d-range"></span></div>
         <div class="input-row"><div class="input-label"><span class="ilabel-name">Sample variance s²</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p3d-var"><span class="feedback-icon" id="fb-p3d-var"></span></div>
@@ -1646,9 +2002,9 @@ P(X &gt; 100) = P(Z &gt; 1.00) = 1 − P(Z ≤ 1.00)
 
   <!-- Ch4 Practice Questions -->
   <div class="sub-panel" id="ch4-practice">
-    <div style="background: linear-gradient(135deg, var(--paper) 0%, var(--bg-warm) 100%); border-left: 3px solid var(--ochre); padding: 20px 24px; margin-bottom: 28px; border-radius: 3px;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ochre); margin-bottom: 6px;">✦ Fresh Practice</div>
-      <p style="font-family: 'Fraunces', serif; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; margin: 0;">Four new questions across basic probability, binomial, geometric, and normal distributions. Same formulas — new contexts.</p>
+    <div class="practice-banner">
+      <div class="practice-banner-tag">✦ Fresh Practice</div>
+      <p class="practice-banner-text">Four new questions across basic probability, binomial, geometric, and normal distributions. Same formulas — new contexts.</p>
     </div>
 
     <!-- Practice 4A: Playing cards -->
