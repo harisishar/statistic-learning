@@ -813,7 +813,7 @@ footer p {
     <div class="brand">
       <span class="brand-tag">SCST 1223 · Probability &amp; Statistical Data Analysis</span>
       <h1 class="brand-title">Interactive <em>Exercises</em></h1>
-      <p class="brand-sub">A workbook for chapters one through four — practice, check, and reveal worked solutions.</p>
+      <p class="brand-sub">A workbook for chapters one through four — practice, check, and reveal worked solutions. <em>Now with 8 fresh practice questions in Ch 3 &amp; 4.</em></p>
     </div>
     <div class="progress-meter">
       <span class="progress-label">Exercises Completed</span>
@@ -1072,9 +1072,16 @@ IQR = Q₃ − Q₁ = 7 − 1 = 6</div>
     </div>
   </div>
 
+  <div class="ch-meta">
+    <div class="meta-card"><div class="meta-card-label">Focus</div><div class="meta-card-val">Central Tendency &amp; Spread<em>Six exercises total</em></div></div>
+    <div class="meta-card"><div class="meta-card-label">Techniques</div><div class="meta-card-val">Ungrouped · Grouped · Percentile<em>All formula types covered</em></div></div>
+    <div class="meta-card"><div class="meta-card-label">Practice</div><div class="meta-card-val">4 new questions<em>Modelled on Ex #1, #3, #5, #6</em></div></div>
+  </div>
+
   <nav class="exercise-tabs" id="ch3-subtabs">
     <button class="ex-tab active" data-sub="ch3-ex1">Exercise 1 · Shoe sizes</button>
     <button class="ex-tab" data-sub="ch3-ex6">Exercise 6 · Golf scores</button>
+    <button class="ex-tab" data-sub="ch3-practice">✦ Practice Questions</button>
   </nav>
 
   <!-- Ex 1 -->
@@ -1174,6 +1181,233 @@ Mode = <span class="hl-burgundy">8</span></div>
       </div>
     </article>
   </div>
+
+  <!-- Ch3 Practice Questions -->
+  <div class="sub-panel" id="ch3-practice">
+    <div style="background: linear-gradient(135deg, var(--paper) 0%, var(--bg-warm) 100%); border-left: 3px solid var(--ochre); padding: 20px 24px; margin-bottom: 28px; border-radius: 3px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ochre); margin-bottom: 6px;">✦ Fresh Practice</div>
+      <p style="font-family: 'Fraunces', serif; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; margin: 0;">Four new questions modelled on Exercises 1, 3, 5, and 6 — different data, same techniques. Work them by hand first, then check.</p>
+    </div>
+
+    <!-- Practice 3A: Study Hours (Ex #1 pattern) -->
+    <article class="exercise" data-ex="p3a">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice A · Chapter 3</div>
+          <h3 class="exercise-title">Weekly study hours (ungrouped)</h3>
+          <div class="exercise-source">Modelled on Exercise #1</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">A lecturer recorded the number of hours <strong>15 students</strong> spent studying per week. Find <strong>(a)</strong> the mean, <strong>(b)</strong> the median, and <strong>(c)</strong> the mode.</p>
+        <div class="data-set">12, 8, 15, 20, 10, 8, 14, 18, 12, 8, 16, 10, 12, 20, 15</div>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mean</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p3a-mean"><span class="feedback-icon" id="fb-p3a-mean"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Median</span></div><input type="number" step="0.01" class="num-input" id="p3a-med"><span class="feedback-icon" id="fb-p3a-med"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mode</span></div><input type="number" step="0.01" class="num-input" id="p3a-mode"><span class="feedback-icon" id="fb-p3a-mode"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP3A()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP3A()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p3a-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p3a-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="a">
+            <p><strong>Mean</strong> = Σx / n</p>
+            <div class="formula">Σx = 12+8+15+20+10+8+14+18+12+8+16+10+12+20+15 = 198
+Mean = 198 ÷ 15 = <span class="hl-burgundy">13.20</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <p><strong>Median</strong> — n = 15 (odd), so the median is the (n+1)/2 = 8th value in sorted order.</p>
+            <div class="formula">Sorted: 8, 8, 8, 10, 10, 12, 12, <span class="hl-burgundy">12</span>, 14, 15, 15, 16, 18, 20, 20
+Median (8th value) = <span class="hl-burgundy">12</span></div>
+          </div>
+          <div class="solution-step" data-step="c">
+            <p><strong>Mode</strong> — the value(s) appearing most often.</p>
+            <div class="formula">8 appears 3 times, 12 appears 3 times — <em>bimodal</em>.
+Mode = <span class="hl-burgundy">8 and 12</span></div>
+            <p class="note">Both are accepted (either 8 or 12). This dataset has two modes because two values tie for highest frequency.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Practice 3B: Grouped data (Ex #3 pattern) -->
+    <article class="exercise" data-ex="p3b">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice B · Chapter 3</div>
+          <h3 class="exercise-title">Apple weights (grouped)</h3>
+          <div class="exercise-source">Modelled on Exercise #3</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">The weights (in grams) of <strong>40 apples</strong> from an orchard are grouped as shown. Find the <strong>(a)</strong> mean, <strong>(b)</strong> median, and <strong>(c)</strong> mode using the grouped-data formulas.</p>
+
+        <table class="data-table">
+          <thead><tr><th>Weight (g)</th><th>Frequency</th><th>Midpoint</th><th>Cum. Freq.</th></tr></thead>
+          <tbody>
+            <tr><td>90.5 – 100.5</td><td class="num">3</td><td class="num">95.5</td><td class="num">3</td></tr>
+            <tr><td>100.5 – 110.5</td><td class="num">5</td><td class="num">105.5</td><td class="num">8</td></tr>
+            <tr><td>110.5 – 120.5</td><td class="num">8</td><td class="num">115.5</td><td class="num">16</td></tr>
+            <tr><td>120.5 – 130.5</td><td class="num">12</td><td class="num">125.5</td><td class="num">28</td></tr>
+            <tr><td>130.5 – 140.5</td><td class="num">7</td><td class="num">135.5</td><td class="num">35</td></tr>
+            <tr><td>140.5 – 150.5</td><td class="num">4</td><td class="num">145.5</td><td class="num">39</td></tr>
+            <tr><td>150.5 – 160.5</td><td class="num">1</td><td class="num">155.5</td><td class="num">40</td></tr>
+          </tbody>
+        </table>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mean</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p3b-mean"><span class="feedback-icon" id="fb-p3b-mean"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Median</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p3b-med"><span class="feedback-icon" id="fb-p3b-med"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mode</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p3b-mode"><span class="feedback-icon" id="fb-p3b-mode"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP3B()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP3B()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p3b-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p3b-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="a">
+            <p><strong>Mean</strong> = Σfx / Σf</p>
+            <div class="formula">Σfx = 3(95.5)+5(105.5)+8(115.5)+12(125.5)+7(135.5)+4(145.5)+1(155.5)
+    = 286.5+527.5+924+1506+948.5+582+155.5
+    = 4930
+Mean = 4930 ÷ 40 = <span class="hl-burgundy">123.25 g</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <p><strong>Median class:</strong> n/2 = 20. From the cumulative frequency column, class <code>120.5 – 130.5</code> contains the 20th value.</p>
+            <div class="formula">Median = L + ((n/2 − F) / fₘ) × c
+       = 120.5 + ((20 − 16) / 12) × 10
+       = 120.5 + (4/12) × 10
+       = 120.5 + 3.333
+       = <span class="hl-burgundy">123.83 g</span></div>
+            <p class="note">L = lower boundary of median class, F = cum freq <em>before</em> median class, fₘ = freq of median class, c = class width.</p>
+          </div>
+          <div class="solution-step" data-step="c">
+            <p><strong>Modal class:</strong> highest frequency = 12, so modal class is <code>120.5 – 130.5</code>.</p>
+            <div class="formula">Mode = L + (d₁ / (d₁ + d₂)) × c
+     = 120.5 + (4 / (4 + 5)) × 10
+     = 120.5 + (4/9) × 10
+     = 120.5 + 4.444
+     = <span class="hl-burgundy">124.94 g</span></div>
+            <p class="note">d₁ = f_modal − f_before = 12 − 8 = 4;  d₂ = f_modal − f_after = 12 − 7 = 5.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Practice 3C: Percentile & Quartile (Ex #5 pattern) -->
+    <article class="exercise" data-ex="p3c">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice C · Chapter 3</div>
+          <h3 class="exercise-title">Quartiles &amp; percentiles</h3>
+          <div class="exercise-source">Modelled on Exercise #5</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">The final exam scores of <strong>15 students</strong> are sorted below. Find Q₁, Q₃, P₆₀, and the percentile corresponding to the value <strong>68</strong>.</p>
+        <div class="data-set">42, 55, 58, 61, 63, 65, 68, 70, 72, 74, 76, 78, 81, 85, 92</div>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">n = 15</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Q₁</span><span class="ilabel-hint">(25th percentile)</span></div><input type="number" step="0.01" class="num-input" id="p3c-q1"><span class="feedback-icon" id="fb-p3c-q1"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Q₃</span><span class="ilabel-hint">(75th percentile)</span></div><input type="number" step="0.01" class="num-input" id="p3c-q3"><span class="feedback-icon" id="fb-p3c-q3"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P₆₀</span><span class="ilabel-hint">(60th percentile)</span></div><input type="number" step="0.01" class="num-input" id="p3c-p60"><span class="feedback-icon" id="fb-p3c-p60"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Percentile of 68</span><span class="ilabel-hint">(as a number)</span></div><input type="number" step="0.01" class="num-input" id="p3c-pct68"><span class="feedback-icon" id="fb-p3c-pct68"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP3C()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP3C()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p3c-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p3c-sol">
+          <h4>Worked solution</h4>
+          <p><strong>Formula:</strong> <code>i = P × N / 100</code>. If i is <em>not</em> an integer, round up to k and use Y[k]. If i <em>is</em> an integer, use (Y[i] + Y[i+1]) / 2.</p>
+          <div class="solution-step" data-step="a">
+            <p><strong>Q₁ (P = 25):</strong></p>
+            <div class="formula">i = 25 × 15 / 100 = 3.75  → round up to k = 4
+Q₁ = Y[4] = <span class="hl-burgundy">61</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <p><strong>Q₃ (P = 75):</strong></p>
+            <div class="formula">i = 75 × 15 / 100 = 11.25  → round up to k = 12
+Q₃ = Y[12] = <span class="hl-burgundy">78</span></div>
+          </div>
+          <div class="solution-step" data-step="c">
+            <p><strong>P₆₀ (P = 60):</strong></p>
+            <div class="formula">i = 60 × 15 / 100 = 9  → integer!
+P₆₀ = (Y[9] + Y[10]) / 2 = (72 + 74) / 2 = <span class="hl-burgundy">73</span></div>
+          </div>
+          <div class="solution-step" data-step="d">
+            <p><strong>Percentile of value 68:</strong></p>
+            <div class="formula">Number of values less than 68 = 6  (42, 55, 58, 61, 63, 65)
+Percentile = (6 / 15) × 100 = <span class="hl-burgundy">40</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Practice 3D: Range, variance, SD (Ex #6 pattern) -->
+    <article class="exercise" data-ex="p3d">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice D · Chapter 3</div>
+          <h3 class="exercise-title">Pizza delivery times</h3>
+          <div class="exercise-source">Modelled on Exercise #6</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">A pizza shop recorded delivery times (in minutes) for <strong>16 randomly chosen orders</strong>. Find the <strong>range</strong>, <strong>sample variance</strong>, and <strong>sample standard deviation</strong>.</p>
+        <div class="data-set">22, 28, 25, 30, 19, 27, 35, 24, 26, 29, 32, 21, 25, 33, 27, 24</div>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink-mute);">n = 16</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Range</span></div><input type="number" step="0.01" class="num-input" id="p3d-range"><span class="feedback-icon" id="fb-p3d-range"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Sample variance s²</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p3d-var"><span class="feedback-icon" id="fb-p3d-var"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Sample SD s</span><span class="ilabel-hint">(to 2 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p3d-sd"><span class="feedback-icon" id="fb-p3d-sd"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP3D()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP3D()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p3d-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p3d-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="1">
+            <p><strong>Range</strong> = max − min = 35 − 19 = <span class="hl-burgundy">16</span></p>
+          </div>
+          <div class="solution-step" data-step="2">
+            <p><strong>Mean:</strong></p>
+            <div class="formula">Σx = 427
+x̄ = 427 ÷ 16 = 26.6875 ≈ 26.69</div>
+          </div>
+          <div class="solution-step" data-step="3">
+            <p><strong>Sample variance</strong> (shortcut formula):</p>
+            <div class="formula">Σx² = 11 685
+s² = (Σx² − n·x̄²) / (n − 1)
+   = (11 685 − 16 × 26.6875²) / 15
+   = (11 685 − 11 395.5625) / 15
+   = 289.4375 / 15
+   ≈ <span class="hl-burgundy">19.30</span></div>
+          </div>
+          <div class="solution-step" data-step="4">
+            <p><strong>Sample SD:</strong></p>
+            <div class="formula">s = √s² = √19.30 ≈ <span class="hl-burgundy">4.39</span></div>
+          </div>
+          <p class="note">Calculator shortcut: enter data in STAT mode, read <em>sx</em> directly → this is s (sample SD). Square it to get s².</p>
+        </div>
+      </div>
+    </article>
+  </div>
 </section>
 
 <!-- ===================== CHAPTER 4 ===================== -->
@@ -1186,10 +1420,17 @@ Mode = <span class="hl-burgundy">8</span></div>
     </div>
   </div>
 
+  <div class="ch-meta">
+    <div class="meta-card"><div class="meta-card-label">Focus</div><div class="meta-card-val">Discrete &amp; Continuous<em>Nine exercises total</em></div></div>
+    <div class="meta-card"><div class="meta-card-label">Distributions</div><div class="meta-card-val">Binomial · Geometric · Normal<em>All three formulas practised</em></div></div>
+    <div class="meta-card"><div class="meta-card-label">Practice</div><div class="meta-card-val">4 new questions<em>Cards · Bulbs · Dice · Vending</em></div></div>
+  </div>
+
   <nav class="exercise-tabs" id="ch4-subtabs">
     <button class="ex-tab active" data-sub="ch4-basic">Basic Probability</button>
     <button class="ex-tab" data-sub="ch4-binom">Binomial Distribution</button>
     <button class="ex-tab" data-sub="ch4-norm">Normal Distribution</button>
+    <button class="ex-tab" data-sub="ch4-practice">✦ Practice Questions</button>
   </nav>
 
   <!-- Basic Probability -->
@@ -1398,6 +1639,214 @@ P(X &gt; 100) = P(Z &gt; 1.00) = 1 − P(Z ≤ 1.00)
             = 1 − 0.8413
             = <span class="hl-burgundy">0.1587</span></div>
           <p class="note">About <strong>15.87%</strong> of cars exceed 100 km/h.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Ch4 Practice Questions -->
+  <div class="sub-panel" id="ch4-practice">
+    <div style="background: linear-gradient(135deg, var(--paper) 0%, var(--bg-warm) 100%); border-left: 3px solid var(--ochre); padding: 20px 24px; margin-bottom: 28px; border-radius: 3px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ochre); margin-bottom: 6px;">✦ Fresh Practice</div>
+      <p style="font-family: 'Fraunces', serif; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; margin: 0;">Four new questions across basic probability, binomial, geometric, and normal distributions. Same formulas — new contexts.</p>
+    </div>
+
+    <!-- Practice 4A: Playing cards -->
+    <article class="exercise" data-ex="p4a">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice A · Chapter 4</div>
+          <h3 class="exercise-title">Playing cards — events &amp; probability</h3>
+          <div class="exercise-source">Modelled on dice example</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">A single card is drawn at random from a standard <strong>deck of 52 cards</strong>. Let <strong>A</strong> = "card is red" and <strong>B</strong> = "card is a face card (J, Q, K)". Find each probability as a decimal to 4 d.p.</p>
+        <p class="note">Reminder: 26 red (♥ + ♦), 26 black. 12 face cards (3 in each of 4 suits). 6 face cards are red.</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(A)</span></div><input type="number" step="0.0001" class="num-input" id="p4a-red"><span class="feedback-icon" id="fb-p4a-red"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(B)</span></div><input type="number" step="0.0001" class="num-input" id="p4a-face"><span class="feedback-icon" id="fb-p4a-face"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(A ∩ B)</span><span class="ilabel-hint">(red face card)</span></div><input type="number" step="0.0001" class="num-input" id="p4a-inter"><span class="feedback-icon" id="fb-p4a-inter"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(A ∪ B)</span></div><input type="number" step="0.0001" class="num-input" id="p4a-union"><span class="feedback-icon" id="fb-p4a-union"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(A | B)</span><span class="ilabel-hint">(red given face)</span></div><input type="number" step="0.0001" class="num-input" id="p4a-cond"><span class="feedback-icon" id="fb-p4a-cond"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP4A()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP4A()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p4a-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p4a-sol">
+          <h4>Worked solution</h4>
+          <div class="formula">P(A) = 26/52 = <span class="hl-burgundy">0.5000</span>
+P(B) = 12/52 = <span class="hl-burgundy">0.2308</span>
+P(A ∩ B) = 6/52 = <span class="hl-burgundy">0.1154</span>
+P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+         = 26/52 + 12/52 − 6/52
+         = 32/52 = <span class="hl-burgundy">0.6154</span>
+P(A | B) = P(A ∩ B) / P(B) = 6/12 = <span class="hl-burgundy">0.5000</span></div>
+          <p class="note">Notice P(A | B) = P(A) here — knowing the card is a face card doesn't change the probability it's red. This suggests A and B are <em>independent</em> events.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Practice 4B: Binomial — LED bulbs -->
+    <article class="exercise" data-ex="p4b">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice B · Chapter 4</div>
+          <h3 class="exercise-title">Defective LED bulbs — binomial</h3>
+          <div class="exercise-source">Modelled on Exercise #6</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">A factory produces LED bulbs with a defect rate of <strong>8%</strong>. A quality inspector randomly selects <strong>10 bulbs</strong>. Let X = number of defective bulbs. Find each probability to 4 d.p.</p>
+        <div class="formula">X ~ Bin(n = 10, p = 0.08),  q = 0.92
+b(x; n, p) = C(n, x) · pˣ · qⁿ⁻ˣ</div>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X = 0)</span><span class="ilabel-hint">(no defective)</span></div><input type="number" step="0.0001" class="num-input" id="p4b-p0"><span class="feedback-icon" id="fb-p4b-p0"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X ≤ 1)</span><span class="ilabel-hint">(at most 1 defective)</span></div><input type="number" step="0.0001" class="num-input" id="p4b-le1"><span class="feedback-icon" id="fb-p4b-le1"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X ≥ 2)</span><span class="ilabel-hint">(at least 2 defective)</span></div><input type="number" step="0.0001" class="num-input" id="p4b-ge2"><span class="feedback-icon" id="fb-p4b-ge2"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mean μ</span></div><input type="number" step="0.01" class="num-input" id="p4b-mean"><span class="feedback-icon" id="fb-p4b-mean"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP4B()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP4B()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p4b-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p4b-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="a">
+            <p><strong>P(X = 0):</strong></p>
+            <div class="formula">P(X=0) = C(10,0) · (0.08)⁰ · (0.92)¹⁰
+       = 1 · 1 · 0.4344
+       = <span class="hl-burgundy">0.4344</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <p><strong>P(X ≤ 1) = P(X=0) + P(X=1):</strong></p>
+            <div class="formula">P(X=1) = C(10,1) · (0.08)¹ · (0.92)⁹
+       = 10 · 0.08 · 0.4722
+       = 0.3777
+P(X ≤ 1) = 0.4344 + 0.3777 = <span class="hl-burgundy">0.8121</span></div>
+          </div>
+          <div class="solution-step" data-step="c">
+            <p><strong>P(X ≥ 2) — use the complement:</strong></p>
+            <div class="formula">P(X ≥ 2) = 1 − P(X ≤ 1)
+        = 1 − 0.8121
+        = <span class="hl-burgundy">0.1879</span></div>
+          </div>
+          <div class="solution-step" data-step="d">
+            <p><strong>Mean of binomial:</strong></p>
+            <div class="formula">μ = np = 10 × 0.08 = <span class="hl-burgundy">0.80</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Practice 4C: Geometric — dice -->
+    <article class="exercise" data-ex="p4c">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice C · Chapter 4</div>
+          <h3 class="exercise-title">Rolling for a six — geometric</h3>
+          <div class="exercise-source">Modelled on Malik's dice example</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">A fair six-sided dice is rolled repeatedly until a <strong>6</strong> appears. Let X = number of the roll on which the first 6 occurs. This is a <em>geometric distribution</em> with p = 1/6.</p>
+        <div class="formula">P(X = x) = q^(x−1) · p,   where q = 1 − p = 5/6</div>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X = 4)</span><span class="ilabel-hint">(first 6 on 4th roll)</span></div><input type="number" step="0.0001" class="num-input" id="p4c-x4"><span class="feedback-icon" id="fb-p4c-x4"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">P(X ≤ 3)</span><span class="ilabel-hint">(first 6 within first 3 rolls)</span></div><input type="number" step="0.0001" class="num-input" id="p4c-le3"><span class="feedback-icon" id="fb-p4c-le3"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">Mean E(X)</span><span class="ilabel-hint">(expected number of rolls)</span></div><input type="number" step="0.01" class="num-input" id="p4c-mean"><span class="feedback-icon" id="fb-p4c-mean"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP4C()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP4C()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p4c-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p4c-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="a">
+            <p><strong>P(X = 4)</strong> means: not-6, not-6, not-6, 6.</p>
+            <div class="formula">P(X = 4) = (5/6)³ · (1/6)
+        = (125/216) · (1/6)
+        = 125/1296
+        ≈ <span class="hl-burgundy">0.0965</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <p><strong>P(X ≤ 3)</strong> — easiest via the complement of "no 6 in 3 rolls":</p>
+            <div class="formula">P(X ≤ 3) = 1 − P(no 6 in 3 rolls)
+        = 1 − (5/6)³
+        = 1 − 0.5787
+        = <span class="hl-burgundy">0.4213</span></div>
+          </div>
+          <div class="solution-step" data-step="c">
+            <p><strong>Mean of geometric:</strong></p>
+            <div class="formula">E(X) = 1/p = 1/(1/6) = <span class="hl-burgundy">6</span></div>
+            <p class="note">On average, expect 6 rolls until the first 6.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Practice 4D: Normal — coffee vending -->
+    <article class="exercise" data-ex="p4d">
+      <div class="exercise-head">
+        <div class="exercise-title-block">
+          <div class="exercise-label">Practice D · Chapter 4</div>
+          <h3 class="exercise-title">Coffee vending machine — normal</h3>
+          <div class="exercise-source">Modelled on Exercise #9</div>
+        </div>
+        <div class="exercise-status" data-status>Not started</div>
+      </div>
+      <div class="exercise-body">
+        <p class="prompt">A coffee vending machine dispenses cups of coffee with volume normally distributed with mean <strong>μ = 200 ml</strong> and standard deviation <strong>σ = 15 ml</strong>.</p>
+
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">(a) P(X &lt; 180)</span><span class="ilabel-hint">(4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="p4d-a"><span class="feedback-icon" id="fb-p4d-a"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">(b) P(X &gt; 220)</span><span class="ilabel-hint">(4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="p4d-b"><span class="feedback-icon" id="fb-p4d-b"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">(c) P(185 &lt; X &lt; 215)</span><span class="ilabel-hint">(4 d.p.)</span></div><input type="number" step="0.0001" class="num-input" id="p4d-c"><span class="feedback-icon" id="fb-p4d-c"></span></div>
+        <div class="input-row"><div class="input-label"><span class="ilabel-name">(d) 90th percentile</span><span class="ilabel-hint">(ml, to 1 d.p.)</span></div><input type="number" step="0.01" class="num-input" id="p4d-d"><span class="feedback-icon" id="fb-p4d-d"></span></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkP4D()">Check</button>
+          <button class="btn btn-ghost" onclick="resetP4D()">Reset</button>
+          <button class="btn btn-solution" onclick="showSol('p4d-sol')">Show solution</button>
+        </div>
+
+        <div class="solution" id="p4d-sol">
+          <h4>Worked solution</h4>
+          <div class="solution-step" data-step="a">
+            <p><strong>P(X &lt; 180):</strong></p>
+            <div class="formula">Z = (180 − 200) / 15 = −1.33
+P(X &lt; 180) = P(Z &lt; −1.33) = <span class="hl-burgundy">0.0918</span></div>
+          </div>
+          <div class="solution-step" data-step="b">
+            <p><strong>P(X &gt; 220):</strong></p>
+            <div class="formula">Z = (220 − 200) / 15 = 1.33
+P(X &gt; 220) = P(Z &gt; 1.33) = 1 − 0.9082 = <span class="hl-burgundy">0.0918</span></div>
+            <p class="note">Same as (a) — the normal curve is symmetric about the mean.</p>
+          </div>
+          <div class="solution-step" data-step="c">
+            <p><strong>P(185 &lt; X &lt; 215):</strong></p>
+            <div class="formula">Z₁ = (185 − 200) / 15 = −1.00
+Z₂ = (215 − 200) / 15 = 1.00
+P(−1 &lt; Z &lt; 1) = P(Z &lt; 1) − P(Z &lt; −1)
+              = 0.8413 − 0.1587
+              = <span class="hl-burgundy">0.6826</span></div>
+            <p class="note">About 68% of values lie within 1 SD of the mean — this is the empirical rule.</p>
+          </div>
+          <div class="solution-step" data-step="d">
+            <p><strong>90th percentile</strong> — find x such that P(X &lt; x) = 0.90.</p>
+            <div class="formula">From Z-table: P(Z &lt; z) = 0.90 → z ≈ 1.28
+x = μ + z · σ = 200 + 1.28 × 15 = <span class="hl-burgundy">219.2 ml</span></div>
+            <p class="note">This is a reverse lookup: read the table in the other direction to find z, then convert back to x.</p>
+          </div>
         </div>
       </div>
     </article>
@@ -1794,6 +2243,185 @@ function checkNorm2() {
   const ok = !isNaN(v) && approxEq(v, ans, 0.005);
   setVal('n2-a', ok); setFb('n2-a', ok);
   if (ok) markDone('ch4-norm2');
+}
+
+/* ============================================================
+   CHAPTER 3 PRACTICE — 3A: Study hours
+   ============================================================ */
+function checkP3A() {
+  // Accept either 8 or 12 for mode (bimodal)
+  const meanOK = approxEq(parseFloat(document.getElementById('p3a-mean').value), 13.20, 0.05);
+  const medOK  = approxEq(parseFloat(document.getElementById('p3a-med').value),  12,    0.05);
+  const modeV  = parseFloat(document.getElementById('p3a-mode').value);
+  const modeOK = !isNaN(modeV) && (approxEq(modeV, 8, 0.05) || approxEq(modeV, 12, 0.05));
+  setVal('p3a-mean', meanOK); setFb('p3a-mean', meanOK);
+  setVal('p3a-med',  medOK);  setFb('p3a-med',  medOK);
+  setVal('p3a-mode', modeOK); setFb('p3a-mode', modeOK);
+  if (meanOK && medOK && modeOK) markDone('p3a');
+}
+function resetP3A() {
+  ['p3a-mean','p3a-med','p3a-mode'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 3 PRACTICE — 3B: Apple weights (grouped)
+   ============================================================ */
+function checkP3B() {
+  const targets = { 'p3b-mean': 123.25, 'p3b-med': 123.83, 'p3b-mode': 124.94 };
+  const tols =    { 'p3b-mean': 0.10,   'p3b-med': 0.10,   'p3b-mode': 0.10 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, tols[id]);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('p3b');
+}
+function resetP3B() {
+  ['p3b-mean','p3b-med','p3b-mode'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 3 PRACTICE — 3C: Percentile & Quartile
+   ============================================================ */
+function checkP3C() {
+  const targets = { 'p3c-q1': 61, 'p3c-q3': 78, 'p3c-p60': 73, 'p3c-pct68': 40 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, 0.05);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('p3c');
+}
+function resetP3C() {
+  ['p3c-q1','p3c-q3','p3c-p60','p3c-pct68'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 3 PRACTICE — 3D: Range, Variance, SD
+   ============================================================ */
+function checkP3D() {
+  const targets = { 'p3d-range': 16, 'p3d-var': 19.30, 'p3d-sd': 4.39 };
+  const tols =    { 'p3d-range': 0.05, 'p3d-var': 0.15, 'p3d-sd': 0.05 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, tols[id]);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('p3d');
+}
+function resetP3D() {
+  ['p3d-range','p3d-var','p3d-sd'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 4 PRACTICE — 4A: Playing cards
+   ============================================================ */
+function checkP4A() {
+  const targets = {
+    'p4a-red':   0.5000,
+    'p4a-face':  12/52,        // 0.2308
+    'p4a-inter': 6/52,         // 0.1154
+    'p4a-union': 32/52,        // 0.6154
+    'p4a-cond':  0.5000
+  };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, 0.003);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('p4a');
+}
+function resetP4A() {
+  ['p4a-red','p4a-face','p4a-inter','p4a-union','p4a-cond'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 4 PRACTICE — 4B: Binomial LED
+   ============================================================ */
+function checkP4B() {
+  const targets = { 'p4b-p0': 0.4344, 'p4b-le1': 0.8121, 'p4b-ge2': 0.1879, 'p4b-mean': 0.80 };
+  const tols =    { 'p4b-p0': 0.003,  'p4b-le1': 0.003, 'p4b-ge2': 0.003, 'p4b-mean': 0.05 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, tols[id]);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('p4b');
+}
+function resetP4B() {
+  ['p4b-p0','p4b-le1','p4b-ge2','p4b-mean'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 4 PRACTICE — 4C: Geometric dice
+   ============================================================ */
+function checkP4C() {
+  const targets = { 'p4c-x4': 0.0965, 'p4c-le3': 0.4213, 'p4c-mean': 6 };
+  const tols =    { 'p4c-x4': 0.003,  'p4c-le3': 0.003, 'p4c-mean': 0.05 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, tols[id]);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('p4c');
+}
+function resetP4C() {
+  ['p4c-x4','p4c-le3','p4c-mean'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
+}
+
+/* ============================================================
+   CHAPTER 4 PRACTICE — 4D: Normal coffee vending
+   ============================================================ */
+function checkP4D() {
+  const targets = { 'p4d-a': 0.0918, 'p4d-b': 0.0918, 'p4d-c': 0.6826, 'p4d-d': 219.2 };
+  const tols =    { 'p4d-a': 0.005,  'p4d-b': 0.005,  'p4d-c': 0.005,  'p4d-d': 0.5 };
+  let allOk = true;
+  for (const [id, ans] of Object.entries(targets)) {
+    const v = parseFloat(document.getElementById(id).value);
+    const ok = !isNaN(v) && approxEq(v, ans, tols[id]);
+    setVal(id, ok); setFb(id, ok);
+    if (!ok) allOk = false;
+  }
+  if (allOk) markDone('p4d');
+}
+function resetP4D() {
+  ['p4d-a','p4d-b','p4d-c','p4d-d'].forEach(id => {
+    document.getElementById(id).value = '';
+    setVal(id, null); setFb(id, null);
+  });
 }
 </script>
 
